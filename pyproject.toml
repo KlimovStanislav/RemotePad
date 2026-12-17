@@ -1,0 +1,20 @@
+[project]
+name = "RemotePad"
+version = "0.0.0"
+description = "RemotePad"
+requires-python = ">=3.10"
+dependencies = [
+    "flet>=0.24.0"
+]
+
+[tool.flet]
+product = "RemotePad"
+company = "RemotePad"
+copyright = "-"
+
+[tool.flet.app]
+path = "src"
+module = "sender"
+
+[tool.flet.android]
+orientation = "landscape"
