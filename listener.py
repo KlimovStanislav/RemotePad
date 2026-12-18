@@ -25,17 +25,15 @@ sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 sock.bind(("0.0.0.0", 9999))
 
 def norm(v):
-    s = max(-1.0, min(1.0, v/9.8))
-    if abs(s)<0.05:
-        return 0
+    s = max(-1, min(1, v/9.81))
     return s
 
-buf = deque(maxlen=5)
+buf = deque(maxlen=7)
 
 while True:
     data, addr = sock.recvfrom(4096)
     try:
-        payload = json.loads(data.decode("utf-8"))
+        payload = json.loads(data.decode("UTF-8"))
     except json.JSONDecodeError:
         print("bad packet from", addr)
         continue
@@ -46,8 +44,8 @@ while True:
 
     if payload["type"] == "accel":
         buf.append(payload["y"])
-        y = statistics.median(buf)
-        print(f"Y: {y*100:.1f}%", end="\r")
+        y = statistics.median(buf)/10
+        print(f"Y: {y*100:.1f}%     ", end="\r")
         gamepad.left_joystick_float(y, 0)
         gamepad.right_trigger_float(1 if payload["btn_right"] else 0)
         gamepad.left_trigger_float(1 if payload["btn_left"] else 0)
