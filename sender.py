@@ -22,6 +22,9 @@ class Window(ft.Page):
 
         self.connected = False
 
+        self.theme_mode = ft.ThemeMode.DARK
+        self.bgcolor = ft.Colors.GREY_900
+
         self.ip_input = ft.TextField(
             label="IP",
             value="",
@@ -72,7 +75,7 @@ class Window(ft.Page):
             self.services.append(
                         ft.Accelerometer(
                             on_reading=self.accel_upd,
-                            interval=ft.Duration(milliseconds=20)
+                            interval=ft.Duration(milliseconds=40)
                         )
                     )
         else:
